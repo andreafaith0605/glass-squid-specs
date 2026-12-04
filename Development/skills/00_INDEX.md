@@ -2,7 +2,7 @@
 
 **Purpose:** choose a reading path, locate evidence, and maintain this knowledge set.
 
-**Confidence note:** verified against API `0a6aa99`, Android `8a1c4f5`, web `c5bf6c2`, and specs `9f671aa` on 2026-11-12, plus workspace `AGENTS.md` and `handoff.md` read that day. The code wins (see 16).
+**Confidence note:** verified against API `0a6aa99`, Android `8a1c4f5`, web `c5bf6c2`, and specs `f438874` on 2026-11-12, plus workspace `AGENTS.md` and `handoff.md` read that day. The code wins (see 16).
 
 ## Reading order by task
 
