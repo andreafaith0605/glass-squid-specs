@@ -10,7 +10,7 @@ No deployable artifacts, build commands, CI jobs, hosting configuration, release
 
 ## Verified release policy
 
-Source: `glass-squid-specs/git-guidelines.md`.
+Source: `glass-squid-specs/Deployment/git-guidelines.md`.
 
 1. Develop and unit-test on `main`; promote reviewed work to `beta` for QA/system testing. **Miss →** unaccepted development can reach independent testers.
 2. Promote accepted work to `release`, bundle it, and publish to the designated release website. Independent integration testers test the published bundle. **Miss →** testing can certify a different artifact.

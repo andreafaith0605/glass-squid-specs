@@ -20,7 +20,7 @@ These rules come from `handoff.md`:
 
 ## Commits
 
-`glass-squid-specs/git-guidelines.md` requires `scope: Imperative summary`, sentence case, no final period, and a summary of at most 50 characters. Bodies explain why and wrap at 72 characters. Choose the most specific applicable product/feature scope so reviewers can identify the change. Do not add an AI agent as author of commits, tags, releases, or PRs.
+`glass-squid-specs/Deployment/git-guidelines.md` requires `scope: Imperative summary`, sentence case, no final period, and a summary of at most 50 characters. Bodies explain why and wrap at 72 characters. Choose the most specific applicable product/feature scope so reviewers can identify the change. Do not add an AI agent as author of commits, tags, releases, or PRs.
 
 The guidelines still contain `code-name` placeholders; see 15 #2 before applying product-prefix examples. This task leaves files uncommitted for review.
 

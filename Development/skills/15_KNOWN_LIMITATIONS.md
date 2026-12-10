@@ -7,7 +7,7 @@
 ## Ranked surprises
 
 1. **No implementation or setup exists in the inspected repositories.** No manifests, entry points, routes, migrations, tests, CI, or runtime configuration were found. Repository names do not establish a usable stack. See 07–13.
-2. **Git policy remains partly a template.** `git-guidelines.md` contains `code-name`, `CN`, feature placeholders, empty tag tables, and dated examples about another current week. These are not verified Glass Squid release identifiers or current dates. Android's directory name also differs from the historical `glass-squid-app` commit scope. Resolve identity before generating tags (04 #3).
+2. **Git policy remains partly a template.** `Deployment/git-guidelines.md` contains `code-name`, `CN`, feature placeholders, empty tag tables, and dated examples about another current week. These are not verified Glass Squid release identifiers or current dates. Android's directory name also differs from the historical `glass-squid-app` commit scope. Resolve identity before generating tags (04 #3).
 3. **Declared architecture is unimplemented.** The API/Supabase/client flow is inferred from instructions; authentication, regulatory requirements, data sensitivity, deployment order, and schema are unknown.
 4. **History has no product failure evidence.** No incidents can justify runtime engineering principles, anti-pattern bans, or frequency-ranked diagnoses.
 5. **Local evidence has limits.** No remote database, hosted deployment, package registry, or external issue tracker was inspected. Missing local files do not establish absence elsewhere.

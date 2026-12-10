@@ -6,7 +6,7 @@
 
 ## 1. Orient and inspect
 
-1. Start at the workspace root and read `AGENTS.md`, all four product instruction files, specs skills, and `git-guidelines.md`. **Miss →** product-specific instructions can be skipped (04 #1).
+1. Start at the workspace root and read `AGENTS.md`, all four product instruction files, `Development/skills/`, and `Deployment/git-guidelines.md`. **Miss →** product-specific instructions can be skipped (04 #1).
 2. Run `rg --files --hidden -g '!**/.git/**'` and `git -C glass-squid-specs status --short` to distinguish existing files from intended structure.
 3. Read 01 and 15 before choosing an implementation task. No install/build/start command exists yet; guessing one hides the missing setup decision.
 4. Add what surprised you to `INBOX.md`.

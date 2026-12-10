@@ -17,8 +17,13 @@ glass-squid-ecosystem/
   glass-squid-web/AGENTS.md     # Web responsibility
   glass-squid-specs/
     AGENTS.md                  # Specification responsibility
-    git-guidelines.md          # Commit and release rules
-    skills/                    # This generated knowledge set
+    Analysis/                  # Business-logic and analysis documents
+    Design/                    # Schema and UI/UX design documents
+    Development/
+      migration/               # Versioned schema snapshots and migrations
+      skills/                  # This generated knowledge set
+    Deployment/
+      git-guidelines.md        # Commit and release rules
 ```
 
 Each product directory is a separate Git repository. Before this generation, the tracked inventories contained only the files above outside `skills/`.

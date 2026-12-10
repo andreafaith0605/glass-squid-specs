@@ -13,8 +13,8 @@
 3. `glass-squid-android/AGENTS.md`
 4. `glass-squid-web/AGENTS.md`
 5. `glass-squid-specs/AGENTS.md`
-6. `glass-squid-specs/skills/*.md`
-7. `glass-squid-specs/git-guidelines.md`
+6. `glass-squid-specs/Development/skills/*.md`
+7. `glass-squid-specs/Deployment/git-guidelines.md`
 
 The root instruction requires reading items 2–7. When moving an instruction or adding a skills document, check the root list and [00_INDEX](00_INDEX.md). **Miss →** newcomers can follow stale paths or omit required guidance. Retest by listing files and resolving local Markdown links.
 
@@ -26,4 +26,4 @@ The root instruction requires reading items 2–7. When moving an instruction or
 
 ## 3. Release metadata
 
-`glass-squid-specs/git-guidelines.md` couples identity placeholders, product prefixes, version examples, next-release entries, and tag tables. Resolve these together when the project identity is approved. **Miss →** a syntactically valid tag can identify the wrong product. Compare all identity references and existing tags before any tagging (see 10). No tags are created by this task.
+`glass-squid-specs/Deployment/git-guidelines.md` couples identity placeholders, product prefixes, version examples, next-release entries, and tag tables. Resolve these together when the project identity is approved. **Miss →** a syntactically valid tag can identify the wrong product. Compare all identity references and existing tags before any tagging (see 10). No tags are created by this task.

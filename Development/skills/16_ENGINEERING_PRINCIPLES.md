@@ -25,7 +25,7 @@ No incident-backed runtime principle is proven yet (see 06). `handoff.md` requir
 ## 3. “Test the artifact that will ship.”
 
 **Reason:** approval of a different build does not establish the deployed build's behavior.
-**Evidence:** `git-guidelines.md`, Promotion rules and Release Testing and Approval.
+**Evidence:** `Deployment/git-guidelines.md`, Promotion rules and Release Testing and Approval.
 **Source story:** no reconstructed outage; existing release policy (10).
 **Status:** verified workflow policy, not a newly promoted runtime practice.
 

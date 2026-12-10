@@ -298,9 +298,9 @@ what the denormalizations below address.
 
 ### SQL file versions
 
-Keep database SQL in `db-schema/`, starting with the idempotent MVP baseline
-[`v1.0.0.sql`](db-schema/v1.0.0.sql). These are database artifact versions, independent
-of the business-logic document version.
+Keep database SQL in `Development/migration/`, starting with the idempotent MVP baseline
+[`v1.0.0.sql`](Development/migration/v1.0.0.sql). These are database artifact versions,
+independent of the business-logic document version.
 
 - **Forward migrations increment the patch:** `v1.0.0` → `v1.0.1` → `v1.0.2`.
   A developer or AI agent adding or altering tables creates a new idempotent migration
@@ -371,8 +371,9 @@ CREATE INDEX IF NOT EXISTS idx_note_workspace ON note (workspace_uuid);
 
 ## 10. MVP baseline contract
 
-`db-schema/v1.0.0.sql` implements the finalized `business-logic-v1.1.md`, not the
-conflicting `business-logic-v1.1-proposed.md`. The product MVP is online-only; the
+`Development/migration/v1.0.0.sql` implements the finalized
+`Analysis/business-logic-v1.1.md`, not the conflicting
+`Analysis/business-logic-v1.1-proposed.md`. The product MVP is online-only; the
 UUID-based identities preserve the future client/server design above. The baseline
 uses PostgreSQL 15+ features supported by Supabase. Run it as the project database
 owner on a fresh application schema. It neither connects to nor changes a remote
