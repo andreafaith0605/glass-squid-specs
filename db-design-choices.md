@@ -386,11 +386,15 @@ project merely by being committed here.
   The existing attribution names (`created_by`, `reviewed_by`, etc.) also hold UUIDs.
   Supabase Auth's own `auth.users.id` is represented locally as `auth_user_uuid`;
   no application relationship uses the server bigint identity.
-- Accounts exist before first login with a nullable `auth_user_uuid`. School email
-  is normalized and permanently unique. Flask validates the Google provider, verified
-  email and configured exact school domain, then links that identity to the existing
-  account atomically. Never trust client-supplied email, auth UUID or admin flags.
-  The domain setting starts as an empty array and must fail closed until configured.
+- Anyone may create a non-admin account with no membership at first Google sign-in.
+  `login_email` and optional `school_email` are normalized, permanently unique
+  identity values; either may match the same account, but neither may identify a
+  different account in the other column. The API accepts only a verified Google email
+  and atomically links an unlinked active account that matches either address; it never
+  relinks a different auth UUID or revives an archived account. An admin grants access
+  only by adding a membership. Never trust client-supplied email, auth UUID or admin
+  flags. `allowed_school_email_domains` remains for future school-policy use but does
+  not gate sign-in.
 - Admin is system-wide. Membership assigns only Officer or Member per organization;
   inactive memberships preserve records. The backend must report when fewer than two
   active officers prevent independent verification, without preventing initial setup.

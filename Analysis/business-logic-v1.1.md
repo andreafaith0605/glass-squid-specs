@@ -44,8 +44,8 @@ Admin is a system-wide account. It is not tied to one organization. Officer and 
 19. The app shall allow officers to waive a fine with a reason. An officer shall not waive their own fine.
 20. The app shall allow officers to view the full list of fines and the fined students. Other members shall see only their own fines and the totals of fines collected and outstanding.
 21. The app shall use Admin as a system-wide account. It shall not tie an Admin to one organization.
-22. The app shall allow an admin to add a student by school email address before the student's first login. When the student signs in with Google, the app shall link the account to that email.
-23. The app shall restrict sign-in to school email addresses.
+22. The app shall let anyone sign in with Google using a personal Gmail address or school email address. On a first verified sign-in, it shall create a non-admin account with no organization membership, or link an unlinked active account whose login email or school email matches. The same account may have both addresses.
+23. The app shall require an admin to approve access by adding the person to an organization. Sign-in shall not create or change a membership or grant Admin.
 24. The app shall show a signed-in user with no organization this message: "Ask your admin to add you to an organization."
 
 ## Required Solution Layers
@@ -65,7 +65,7 @@ Admin is a system-wide account. It is not tied to one organization. Officer and 
 
 | Feature | Access |
 | ------- | ------ |
-| 1. Google Sign-In, school-email linking, and logout | A,B,C |
+| 1. Google Sign-In, account sign-up/linking, and logout | A,B,C |
 | 2. Organization picker and switching | B,C |
 | 3. Dashboard with defined totals, fines, and expense-category chart | B,C |
 | 4. Transaction list with search, filter, and sort | B,C |
@@ -145,8 +145,8 @@ A fine is first an amount a student owes. It becomes fund money only after the s
 
 - Key rule: An officer cannot verify their own transaction. A different officer must do it. Each organization needs at least two officers for the workflow to work.
 - Only verified transactions count in the main totals. Pending transactions are shown separately. Rejected and voided transactions do not count.
-- Joining an organization: For the MVP, the admin adds students to organizations by school email address before their first login (no join code). Demo data can be seeded by hand.
-- Login: Users sign in with a school email address through Google and Supabase Auth, as the course requires. The app links the Google account to the email the admin added. Email and password login is not part of this version. A signed-in user with no organization sees: "Ask your admin to add you to an organization."
+- Registration and joining an organization: Anyone may sign up through Google with a personal Gmail address or school email address. First sign-in creates a non-admin account with no membership unless it matches an existing unlinked active account by either email. An admin approves access by adding the person to an organization (no join code); sign-up never grants Admin or a membership. Demo data can be seeded by hand.
+- Login: Users sign in through Google and Supabase Auth, as the course requires. The API accepts only a verified-email token, and either the login email or school email may identify the same account. Email and password login is not part of this version. A signed-in user with no organization sees: "Ask your admin to add you to an organization."
 - Technical direction: Python with Flask, Supabase (PostgreSQL, Auth, and private Storage), Jinja templates with Bootstrap, and Chart.js. Flask uses the Supabase service key, so Flask must enforce privacy itself.
 - Out of scope for the MVP: collecting payments, receipt text recognition (OCR), duplicate receipt or fraud detection, two-factor authentication, notifications, reimbursement requests, event or project budgets, PDF reports, offline mode, term locking and multi-year archives, a public page for people outside the organization, fine installments, fine disputes or comments, and automatic fines.
 - Known limitation: Cash purchases with no receipt are not supported.

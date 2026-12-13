@@ -8,8 +8,8 @@ an implementation.
 
 **What the current files say**
 
-- `Analysis/business-logic-v1.1.md` requires Google Sign-In integration and
-  says users sign in with a school email through Google and Supabase Auth.
+- `Analysis/business-logic-v1.1.md` requires Google Sign-In integration and permits
+  a personal Gmail address or school email through Google and Supabase Auth.
 - It excludes email-and-password login from this version and includes logout
   in the MVP.
 - `Design/db-schema/v1.0.0.sql` refers to a verified Google/Supabase session.
@@ -20,21 +20,20 @@ an implementation.
   and redirect URLs, client(s) responsible for starting and completing the
   flow, and how the application handles flow errors or cancelled sign-in.
 - The Supabase and Google configuration required for the chosen flow.
-- Whether any provider other than Google is intentionally disabled at the
-  Supabase project level, beyond the business requirement that password login
-  is out of scope.
+- Google is the only enabled sign-in provider. Other providers, including
+  email-and-password login, must be disabled at the Supabase project level.
 
 ## 2. Mapping a verified Supabase user to an account row
 
 **What the current files say**
 
-- `Design/db-schema/v1.0.0.sql` defines `account.auth_user_uuid` as a unique,
-  nullable Supabase `auth.users` UUID and `account.school_email` as a unique,
-  normalized email. It explicitly says accounts exist before first login and
-  that the auth UUID is nullable until then.
-- `Analysis/business-logic-v1.1.md` says an admin adds a student by school
-  email before the student's first login, then the app links the Google account
-  to that email when the student signs in.
+- The v1.0 schema baseline defines a unique, nullable Supabase `auth.users` UUID
+  and a unique normalized school email. Its successor migration adds a unique,
+  normalized `login_email`, makes `school_email` optional, and prevents either email
+  from identifying a different account in the other column.
+- Anyone may sign up at first verified Google sign-in. This creates a non-admin
+  account with no membership, unless an active unlinked account matches its login or
+  school email. An admin approves access by adding a membership.
 - `Development/migration/bootstrap-first-admin.sql` instead expects the first
   admin's Supabase Auth user to already exist and inserts an account row with
   that UUID and verified school email.
@@ -43,20 +42,24 @@ an implementation.
 
 **What is unknown**
 
-- The authoritative linking operation: its endpoint or transaction, the
-  component allowed to perform it, and how it atomically matches a verified
-  Supabase user to the pre-created row by `school_email` and writes
-  `auth_user_uuid`.
-- The precise first-account bootstrap sequence. The one-time SQL aid describes
-  an already-created Auth user, while the normal student flow describes an
-  already-created account row; the files do not specify the complete ordering
-  for all account types.
-- The behavior for no matching account, an archived account, an already-linked
-  row, an email mismatch, duplicate/concurrent linking, or a Supabase user
-  whose email changes.
-- How the allowed-school-domain setting is evaluated against the verified
-  email. The schema seeds an empty list and says to fail closed until configured,
-  but does not specify the runtime check or who manages that setting.
+- The authoritative operation is a service-role-only database function called only
+  after API token verification. It first looks up `auth_user_uuid`; only when no
+  such account exists does it use the verified lowercase email. It locks concurrent
+  first sign-ins, links only an active account with no auth user, or creates an
+  account with `login_email`.
+- A verified Google email proves control of that mailbox only; it does not establish
+  eligibility. Eligibility comes only from an admin adding a membership. The API
+  refuses a token whose email is not marked verified, never relinks an account that
+  already has a different `auth_user_uuid`, and never revives an archived account.
+  An admin fixes a duplicate account by archiving the extra row.
+- Each account has one sign-in identity. A future admin-only reset-link procedure
+  will clear `auth_user_uuid`, write the action to the audit log, and let the person
+  sign in with their other address. It is not part of this migration or current API.
+- Future admin work: list accounts that have no membership yet.
+- Sign-up requires rate limiting in the API. The exact limit, key, storage, response,
+  and operational monitoring remain to be chosen.
+- `allowed_school_email_domains` remains stored for future school-policy use, but it
+  no longer gates sign-in. Its administration and any future use remain to be chosen.
 
 ## 3. API verification of the access token on every request
 
@@ -70,14 +73,20 @@ an implementation.
   session, never request input; the service key and raw tables must not be
   exposed to clients.
 
+**Decisions**
+
+- On every request, the API verifies the token signature, expiry, issuer, and
+  audience, and requires the email-verification claim.
+- For every protected request, the API re-reads the account, membership, and role
+  from the database; it never relies on state saved at sign-in. "My organizations"
+  returns only active memberships whose organizations are not archived.
+
 **What is unknown**
 
-- The verification method on every request (for example, local JWT validation
-  versus a Supabase Auth validation call), including issuer, audience, signing
-  key/JWKS handling, expiry and revocation checks, and failure handling.
-- The exact claim(s) used to identify the Supabase user and verified email, and
-  the order of token verification, account lookup, archived-account check,
-  membership check, and role check.
+- The chosen verification implementation (for example, local JWT validation versus
+  a Supabase Auth validation call), including JWKS rotation, revocation handling,
+  and failure handling.
+- The exact claims used for the Supabase user, verified email, issuer, and audience.
 - Whether authentication is applied centrally to every API route and how
   unauthenticated, expired, malformed, or unauthorized requests are represented
   in API responses.
