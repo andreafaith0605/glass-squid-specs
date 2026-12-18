@@ -4,9 +4,9 @@
 
 **Confidence note:** Reviewed local source at specs cfd18b4, web 334507d, API e87082d, and Android 936af11 on 2026-12-13. Tests were inventoried but not run. The live Supabase schema, deployed services, and runtime behavior were not inspected. “Implemented” means code exists locally, not that the feature is production-ready.
 
-## Current LT8 status (reviewed 2026-12-18, post-Milestone 4 local QC)
+## Current LT8 status (reviewed 2026-12-18, post-Milestone 5 local release verification)
 
-This status reflects the current working trees and executed local verification runs on 2026-12-18 (`glass-squid-android/MILESTONE-3.md`, `glass-squid-android/MILESTONE-4.md`). Live hosted Supabase authentication, hosted database migrations, and hosted deployments were **not** exercised.
+This status reflects the current working trees and executed local verification runs on 2026-12-18 (`glass-squid-android/MILESTONE-3.md`, `MILESTONE-4.md`, `MILESTONE-5.md`). Live hosted Supabase authentication, hosted database migrations, hosted deployments, and Play Console upload were **not** exercised.
 
 | LT8 area | Status | Evidence and remaining work |
 |---|---|---|
@@ -17,7 +17,7 @@ This status reflects the current working trees and executed local verification r
 | Complete authorized journey (M3) | **Implemented and verified locally** | Android `HayagApi.kt`, `HayagJourney.kt`, `MainActivity.kt`, and `MainScreen.kt` implement `GET /api/auth/me` → explicit `POST /api/auth/session` → paginated `GET /api/organizations` → selection / pending membership / retry / sign-out. `HayagJourneyTest` (`11/11`) and `ExampleUnitTest` (`1/1`) pass. |
 | LT8 states, accessibility, UI outcome test (M3) | **Executed and passed on API 35 emulator** | `:app:connectedDebugAndroidTest` executed and passed **12/12 tests** on local `hayag_api35` AVD (Android 15 / API 35), including `MainScreenTest` (`11/11`: welcome, progress, resolution, selection + switching, empty/pending membership, retryable/non-retryable failures, sign-in-required, heading/liveRegion accessibility) and `ExampleInstrumentedTest` (`1/1`). `HayagViewModel` preserves journey/sign-in state across activity recreation. |
 | Quality control (M4) | **Completed locally (target API 37 emulator & hosted live E2E noted as remaining risks)** | Fixed 6 root defects (`debug_network_security.xml`, `NoCredentialException`, `allowBackup="false"` + exclusion rules, lifecycle-safe `HayagViewModel` sign-in exchange, HTTP 404 `FeedbackEnvelope`, unused colors). Verified `:app:lintDebug` (`0 errors`), unit tests (`20/20`), API 35 phone (`15/15`) + in-place upgrade persistence, and API 26 (`minSdk`) small-screen (`15/15`) & tablet (`12/12`). See `glass-squid-android/MILESTONE-4.md`. |
-| Release artifact (M5) | **Not done / unverified** | No release keystore, dynamic `signingConfigs`, signed `app-release.aab`, SHA-256 checksum, or release notes exist yet. |
+| Release artifact (M5) | **Built and verified locally; not published** | `.gitignore` excludes `/android/app/`, keystores, certificates, and `.aab`; `app/build.gradle.kts` uses dynamic non-hardcoded signing credentials; `:app:bundleRelease` produced `app/build/outputs/bundle/release/app-release.aab` (`8,056,257` bytes, SHA-256 `1C3BB87D29F4BE7E65DB06334713AF2433140E982B3270EF04FD6220EA10DB1C`, `jarsigner -verify`: `jar verified.`). See `glass-squid-android/MILESTONE-5.md`. |
 
 `Development/HANDOFF.md` is the primary continuation guide. Broader business requirements later in this file are specification context; they are not additional LT8 tasks to start without scope approval.
 
