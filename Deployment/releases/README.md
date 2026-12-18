@@ -1,10 +1,10 @@
 # Glass Squid weekly development notes
 
-18 December 2026  /  Asia/Manila
+19 December 2026  /  Asia/Manila
 
-Drafts only. The identifiers below are proposed from main history. No release tags have been issued. Review the source commits after QA promotion to release before tagging.
+Weekly release tags `AGS.01.0.001`–`AGS.01.0.003` (Android) and `SGS.01.0.001`–`SGS.01.0.005` (Specifications) have been created and pushed.
 
-The Google Play internal testing label AGS.010.001 identifies Android version 1.0 (code 1). Git counts the initial repository setup and the Android scaffold as two earlier weeks. Android commit 6e14818 records the redesign after the Play upload. The uploaded build predates branch promotion. Verify the Play installation separately during QA.
+The Google Play internal testing release `AGS.01.0.003` corresponds to Android version 1.1.1 (version code 4), including the R8 startup crash fix, interactive Demo Mode with college student organization data, and safe-area header/bottom navigation spacing fixes.
 
 The specifications row for the current week records the source reviewed before adding these notes. This avoids a circular reference to the commit containing the notes.
 
@@ -12,7 +12,7 @@ The specifications row for the current week records the source reviewed before a
 |---|---|---|---|---|
 | [AGS.01.0.001](GS/AGS.01.0.001.md) | android | 2026-W46 | 2026-11-13 | [8a1c4f5](https://github.com/andreafaith0605/glass-squid-android/commit/8a1c4f5de70a9f3594de6c4823a2e3967cea0b17) |
 | [AGS.01.0.002](GS/AGS.01.0.002.md) | android | 2026-W50 | 2026-12-13 | [936af11](https://github.com/andreafaith0605/glass-squid-android/commit/936af111b68029a7bf017a04771791a77018d9e9) |
-| [AGS.01.0.003](GS/AGS.01.0.003.md) | android | 2026-W51 | 2026-12-18 | [6e14818](https://github.com/andreafaith0605/glass-squid-android/commit/6e14818154206a8315915904d048784ed29c0d58) |
+| [AGS.01.0.003](GS/AGS.01.0.003.md) | android | 2026-W51 | 2026-12-19 | [713652e](https://github.com/andreafaith0605/glass-squid-android/commit/713652e9d4e4563a56749afd617d61ec024c4ed3) |
 | [BGS.01.0.001](GS/BGS.01.0.001.md) | api | 2026-W46 | 2026-11-13 | [0a6aa99](https://github.com/andreafaith0605/glass-squid-api/commit/0a6aa99ef0d1ca613ccc50ce74abdd758a24d6ce) |
 | [BGS.01.0.002](GS/BGS.01.0.002.md) | api | 2026-W49 | 2026-12-04 | [b5b3d02](https://github.com/andreafaith0605/glass-squid-api/commit/b5b3d02535d5ece2893e0e20a0281de53bdfc740) |
 | [BGS.01.0.003](GS/BGS.01.0.003.md) | api | 2026-W50 | 2026-12-11 | [e87082d](https://github.com/andreafaith0605/glass-squid-api/commit/e87082dc07aa0460c417efd011211ff0475300ae) |

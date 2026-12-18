@@ -1,8 +1,8 @@
 <en-US>
-Introduce Google sign-in and organization selection.
-- Restore signed-in sessions and support sign-out.
-- Show organization choices, pending membership and retry options.
-- Improve accessibility and preserve sign-in progress during rotation.
-- Configure release signing and use the dedicated Google sign-in button flow.
-- Match the Hayag website and show a sample dashboard on the welcome screen.
+Interactive Demo Mode with Overview, Ledger, Budget, and Fines (v1.1.1).
+- Fix release startup crash caused by R8 minification.
+- Add sample college organizations (Student Council Officer and Arts Society Member).
+- Support adding, verifying, rejecting, and cancelling transactions with receipts and history.
+- Track category budgets and manage member fines with local persistence and demo reset.
+- Fix top header and bottom navigation safe-area spacing across Android devices.
 </en-US>
